@@ -1,0 +1,520 @@
+/* CONTENEDOR PRINCIPAL */
+.app-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #ffffff;
+}
+
+/* CABECERA */
+.app-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* TÍTULO PRINCIPAL */
+.app-header h1 {
+    color: #263445;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+/* SUBTÍTULO */
+.app-header p {
+    color: #777777;
+    font-size: 16px;
+    margin-top: 0;
+}
+
+
+/* FORMULARIOS */
+.form-card {
+    background-color: #f8fafc;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+}
+
+/* TÍTULOS DE LOS FORMULARIOS */
+.form-card h2 {
+    margin-top: 0;
+    color: #263445;
+}
+
+/* ESTRUCTURA DEL FORMULARIO */
+.product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ETIQUETAS */
+.product-form label {
+    font-weight: bold;
+    color: #444444;
+}
+
+/* CAMPOS DE TEXTO Y DESPLEGABLES */
+.product-form input,
+.product-form textarea,
+.product-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 15px;
+    box-sizing: border-box; /*el contenedor no es flexible*/
+}
+
+/* BOTONES */
+.btn-save,
+.btn-cancel {
+    padding: 11px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    color: white;
+}
+
+.btn-save {
+    background-color: #2878c7;
+}
+
+.btn-cancel {
+    background-color: #e5e7eb;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+/* EFECTO AL PASAR EL RATÓN */
+.btn-save:hover {
+    background-color: #1c5d9c;
+}
+
+.btn-cancel:hover {
+    background-color: #d1d5db;
+}
+
+/* SECCIÓN DEL LISTADO */
+.products-section {
+    margin-top: 40px;
+}
+
+.products-section h2 {
+    color: #263445;
+    margin-bottom: 20px;
+}
+
+/* CONTENEDOR DE LA TABLA */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    /* Permite desplazarse horizontalmente si la tabla no cabe en la pantalla */
+}
+
+/* TABLA */
+.products-table {
+    width: 100%;
+    border-collapse: collapse;
+    /* Une los bordes de las celdas para evitar que aparezcan bordes dobles */
+    background-color: white;
+}
+
+/* CELDAS */
+.products-table th,
+.products-table td {
+    padding: 13px;
+    border-bottom: 1px solid #dddddd;
+    text-align: left;
+}
+
+/* CABECERA */
+.products-table th {
+    background-color: #263445;
+    color: white;
+}
+
+/* FILAS ALTERNAS */
+.products-table tbody tr:nth-child(even) {
+    /* Selecciona las filas pares para alternar sus colores. */
+    background-color: #f2f5f8;
+}
+
+/* EFECTO AL PASAR EL RATÓN */
+.products-table tbody tr:hover {
+    background-color: #e3edf7;
+}
+
+.products-table .tamaño {
+    width: 35%; /*Le damos tamaño fijo al campo descripcion para que no afecte a los botones*/
+}
+
+/* BOTONES DE ACCIONES */
+.btn-edit,
+.btn-delete {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+/* EDITAR */
+.btn-edit {
+    background-color: #2878c7;
+}
+
+.btn-edit:hover {
+    background-color: #1c5d9c;
+}
+
+/* ELIMINAR */
+.btn-delete {
+    background-color: #dc3545;
+}
+
+.btn-delete:hover {
+    background-color: #b02a37;
+}
+
+/* BOTÓN PARA GESTIONAR ENTRADAS Y SALIDAS DE STOCK */
+.btn-stock {
+    background-color: #0d9488;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 5px;
+    transition: background-color 0.2s ease;
+}
+
+/* EFECTO AL PASAR EL RATÓN */
+.btn-stock:hover {
+    background-color: #0f766e;
+}
+
+/* Evita que los botones de acciones salten a otra línea */
+.products-table td:last-child {
+    white-space: nowrap;
+}
+
+/* Fondo oscuro que cubre la página */
+.modal-overlay {
+   /*border: 4px solid red;*/
+
+    /* ---- Para el fondo oscuro ----*/
+    position: fixed;
+    /*queda fija en la pantalla, aunque nos desplacemos hacia arriba o hacia abajo por la página*/
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+
+    /* --- Para centrar la ventana que contiene el formulario --- */
+    display: flex;
+    justify-content: center; /*centra horizontal*/
+    align-items: center; /*centra vertical*/
+
+    z-index: 1000; /*Para que aparezca por encima del fondo*/
+}
+
+    /*modal-overlay es el elemento padre y modal-content es su hijo.
+    Al aplicar Flexbox al padre, podemos centrar la ventana blanca en ambos ejes.
+
+    Idea clave
+    - justify-content: eje horizontal en este caso.
+    - align-items: eje vertical en este caso.*/
+
+/* estilos dentro de la ventana que contiene el formulario */
+.modal-content {
+  /*border: 4px solid rgb(79, 128, 0);*/
+
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 90%; /*los 1200px establecidos en app-container no se usan como referencia*/
+    max-width: 600px; /*nunca superara los 600px*/
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* CSS para el buscador*/
+
+/* Contenedor del buscador */
+.search-container {
+    margin: 20px 0;
+    max-width: 400px;
+}
+
+/* Etiqueta del buscador */
+.search-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;   
+}
+
+/* Contenedor del input y la lupa */
+.search-input-container {
+    display: flex;
+    align-items: center; /*centra la lupa verticalmente*/
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 0 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    margin-bottom: 12px;
+}
+
+/* Efecto al seleccionar el buscador */
+.search-input-container:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Icono de búsqueda */
+.search-icon {
+    font-size: 22px;
+    color: #6b7280;
+    margin-right: 10px;
+}
+
+/* Campo de texto */
+.search-input-container input {
+    width: 100%; /*ancho con respecto a .search-container donde el ancho máximo es de 400 px*/
+    padding: 12px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Estilos para los desplegables */
+.search-input-container select {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+}
+
+/* AVISO DE STOCK BAJO */
+.stock-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap; /* le indica al navegador que no debe partir el texto en varias líneas.*/
+}
+
+.aviso-stock-bajo {
+    padding: 3px 7px;
+    background-color: #fff0f0;
+    color: #c62828;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Aviso general de productos con stock bajo */
+.aviso-general-stock {
+    padding: 12px 16px;
+    margin: 15px 0;
+    background-color: #fff8e6;
+    color: #795500;
+    border: 1px solid #ffe0a3;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Título del aviso */
+.aviso-stock-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Icono de advertencia */
+.aviso-stock-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background-color: #f5b942;
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+/* Número de productos */
+.aviso-stock-cantidad {
+    margin-left: auto;
+    padding: 4px 8px;
+    background-color: #ffedc2;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Texto descriptivo */
+.aviso-general-stock p {
+    margin: 8px 0 0 30px;
+}
+
+/* Para que el simbolo del Euro aparezca al lado del precio y no debajo */
+.precio-producto {
+    white-space: nowrap;
+}
+
+
+/* =================================
+   PANEL RESUMEN DEL ALMACÉN
+================================= */
+
+.panel-resumen {
+    margin: 20px 0;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+}
+
+.panel-resumen h2 {
+    margin-bottom: 20px;
+}
+
+
+/* =================================
+   TARJETAS DEL RESUMEN
+================================= */
+
+.resumen-tarjetas {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.tarjeta-resumen {
+    flex: 1;
+    padding: 15px;
+    background-color: white;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+}
+
+.tarjeta-resumen h3 {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.tarjeta-resumen p {
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Color azul: total productos */
+.tarjeta-resumen:nth-child(1) {
+    border-top: 4px solid #3498db;
+}
+
+.tarjeta-resumen:nth-child(1) p {
+    color: #2980b9;
+}
+
+/* Color verde: unidades disponibles */
+.tarjeta-resumen:nth-child(2) {
+    border-top: 4px solid #27ae60;
+}
+
+.tarjeta-resumen:nth-child(2) p {
+    color: #27ae60;
+}
+
+/* Color naranja: stock bajo */
+.tarjeta-resumen:nth-child(3) {
+    border-top: 4px solid #f39c12;
+}
+
+.tarjeta-resumen:nth-child(3) p {
+    color: #e67e22;
+}
+
+
+/* =================================
+   ÚLTIMOS MOVIMIENTOS
+================================= */
+
+.ultimos-movimientos h3 {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background-color: #34495e;
+    color: white;
+    border-radius: 5px;
+}
+
+.lista-movimientos {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.movimiento-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 12px;
+    background-color: white;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.movimiento-item p {
+    margin: 0;
+}
+
+/* Diferenciar entradas y salidas */
+.tipo-entrada {
+    color: #219653;
+    font-weight: bold;
+}
+
+.tipo-salida {
+    color: #d64545;
+    font-weight: bold;
+}
+
+
+/* =================================
+   ADAPTACIÓN A PANTALLAS PEQUEÑAS
+================================= */
+
+@media (max-width: 650px) {
+
+    .resumen-tarjetas {
+        flex-direction: column;
+    }
+
+    .movimiento-item {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+}
