@@ -10,7 +10,8 @@ function CrearCategoria({ actualizarCategorias, categorias }) {
 
         e.preventDefault();
 
-        const formulario = new FormData();
+        const formulario = new FormData(); // a la clase FormData() hay que indicarle de donde obtener 
+                                           // los datos o con append() darselo nosotros
         formulario.append("texto", texto);
 
         try {

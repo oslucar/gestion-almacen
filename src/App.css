@@ -475,9 +475,9 @@
 }
 
 .movimiento-item {
-    display: flex;
+    display: grid; /*utilizamos el sistema de rejillas*/
+    grid-template-columns: 1fr 1fr 1fr 190px; /*creamos 4 columnas las 3as de igual tamaño la 4ª con tamaño fijo*/
     align-items: center;
-    justify-content: space-between;
     gap: 15px;
     padding: 10px 12px;
     background-color: white;

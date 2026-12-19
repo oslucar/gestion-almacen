@@ -33,7 +33,7 @@ function PanelResumen({ productos, totalStockBajo }) {
     const totalUnidades = productos.reduce(
         (total, producto) => total + Number(producto.stock),
         0
-    );
+    ); // si en stock: "12" number() lo convierte a nº
 
     return (
 

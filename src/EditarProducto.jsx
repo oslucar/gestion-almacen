@@ -35,10 +35,10 @@ function EditarProducto({ productoEditar, obtenerProductos, setProductoEditar, c
                     value={productoEditar.id}
                 />
 
-                <label htmlFor="nombre">Nombre:</label>
+                <label htmlFor="nombre1">Nombre:</label>
                 <input
                     type="text"
-                    id="nombre"
+                    id="nombre1"
                     name="nombre"
                     minLength="2"
                     maxLength="100"
@@ -46,16 +46,16 @@ function EditarProducto({ productoEditar, obtenerProductos, setProductoEditar, c
                     required
                 />
 
-                <label htmlFor="descripcion">Descripción:</label>
+                <label htmlFor="descripcion1">Descripción:</label>
                 <textarea
-                    id="descripcion"
+                    id="descripcion1"
                     name="descripcion"
                     defaultValue={productoEditar.descripcion}
                 />
 
-                <label htmlFor="categoria">Categoría:</label>
+                <label htmlFor="categoria1">Categoría:</label>
                 <select
-                    id="categoria"
+                    id="categoria1"
                     name="categoria"
                     required
                 >
@@ -69,9 +69,9 @@ function EditarProducto({ productoEditar, obtenerProductos, setProductoEditar, c
                     ))}
                 </select>
 
-                <label htmlFor="marca">Marca:</label>
+                <label htmlFor="marca1">Marca:</label>
                 <select
-                    id="marca"
+                    id="marca1"
                     name="marca"
                     required
                 >
@@ -85,10 +85,10 @@ function EditarProducto({ productoEditar, obtenerProductos, setProductoEditar, c
                     ))}
                 </select>
 
-                <label htmlFor="precio">Precio:</label>
+                <label htmlFor="precio1">Precio:</label>
                 <input
                     type="number"
-                    id="precio"
+                    id="precio1"
                     name="precio"
                     step="0.01"
                     min="0"
@@ -97,10 +97,10 @@ function EditarProducto({ productoEditar, obtenerProductos, setProductoEditar, c
                     required
                 />
 
-                <label htmlFor="stock">Stock:</label>
+                <label htmlFor="stock1">Stock:</label>
                 <input
                     type="number"
-                    id="stock"
+                    id="stock1"
                     name="stock"
                     min="0"
                     defaultValue={productoEditar.stock}

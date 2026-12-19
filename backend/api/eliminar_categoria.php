@@ -28,7 +28,7 @@ $total = $stmt->fetchColumn();
 
 if($total > 0){
     echo json_encode([
-        "mensaje" => "La marca no se puede eliminar"
+        "mensaje" => "La categoria no se puede eliminar"
     ]);
     exit;
 }
