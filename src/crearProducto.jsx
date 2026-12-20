@@ -44,7 +44,7 @@ function CrearProducto({ obtenerProductos, categorias, marcas }) {
         // nomnbre, descripción, ... se extrae del atributo name de los input y textarea
 
         // Enviamos los datos al backend PHP
-        fetch("http://localhost/09.0_react_crud_gestion_almacen/backend/api/crear_producto.php", {
+        fetch("/backend/api/crear_producto.php", {
             method: "POST",
             body: formulario
         })

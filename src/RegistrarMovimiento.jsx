@@ -1,4 +1,4 @@
-function RegistrarMovimiento({ productoMovimiento, setProductoMovimiento, obtenerProductos }) {
+function RegistrarMovimiento({ productoMovimiento, setProductoMovimiento, obtenerProductos, setActualizarMovimientos }) {
 
     // Registrar un movimiento de stock
     async function registrarMovimiento(e) {
@@ -14,7 +14,7 @@ function RegistrarMovimiento({ productoMovimiento, setProductoMovimiento, obtene
         try {
 
             const respuesta = await fetch(
-                "http://localhost/09.0_react_crud_gestion_almacen/backend/api/registrar_movimiento.php",
+                "/backend/api/registrar_movimiento.php",
                 {
                     method: "POST",
                     body: formulario
@@ -26,7 +26,11 @@ function RegistrarMovimiento({ productoMovimiento, setProductoMovimiento, obtene
             console.log(datos);
 
             await obtenerProductos() // El await espera a que termine la actualización de la tabla antes
-                                     // de continuar.
+            // de continuar.
+
+            // Avisar a PanelResumen de que debe actualizar los movimientos.
+            setActualizarMovimientos(prev => prev + 1); // Primera ejecución: prev vale 0 y devuelve 1.
+
             setProductoMovimiento(null)
 
         } catch (error) {

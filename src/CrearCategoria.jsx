@@ -16,7 +16,7 @@ function CrearCategoria({ actualizarCategorias, categorias }) {
 
         try {
             const respuesta = await fetch(
-                "http://localhost/09.0_react_crud_gestion_almacen/backend/api/crear_categoria.php",
+                "/backend/api/crear_categoria.php",
                 {
                     method: "POST",
                     body: formulario
@@ -48,7 +48,7 @@ function CrearCategoria({ actualizarCategorias, categorias }) {
 
         try {
             const respuesta = await fetch(
-                "http://localhost/09.0_react_crud_gestion_almacen/backend/api/eliminar_categoria.php",
+                "/backend/api/eliminar_categoria.php",
                 {
                     method: "POST",
                     body: formulario

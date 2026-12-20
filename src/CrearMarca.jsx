@@ -15,7 +15,7 @@ function CrearMarca({ actualizarMarcas, marcas }) {
 
         try {
             const respuesta = await fetch(
-                "http://localhost/09.0_react_crud_gestion_almacen/backend/api/crear_marca.php",
+                "/backend/api/crear_marca.php",
                 {
                     method: "POST",
                     body: formulario
@@ -47,7 +47,7 @@ function CrearMarca({ actualizarMarcas, marcas }) {
 
         try {
             const respuesta = await fetch(
-                "http://localhost/09.0_react_crud_gestion_almacen/backend/api/eliminar_marca.php",
+                "/backend/api/eliminar_marca.php",
                 {
                     method: "POST",
                     body: formulario

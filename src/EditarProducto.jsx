@@ -10,7 +10,7 @@ function EditarProducto({ productoEditar, obtenerProductos, setProductoEditar, c
         console.log([...formulario.entries()]) // muestra los datos como un array de pares
         // nombre-valor, incluido el ID oculto.
 
-        fetch("http://localhost/09.0_react_crud_gestion_almacen/backend/api/actualizar_producto.php", {
+        fetch("/backend/api/actualizar_producto.php", {
             method: "POST",
             body: formulario
         })

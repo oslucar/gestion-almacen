@@ -1,5 +1,5 @@
 
-const URL_API = "http://localhost/09.0_react_crud_gestion_almacen/backend/api/";
+const URL_API = "/backend/api/";
 
 // Obtener todas las categorías
 export async function obtenerCategorias() {

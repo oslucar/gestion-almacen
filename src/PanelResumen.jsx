@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 
-function PanelResumen({ productos, totalStockBajo }) {
+function PanelResumen({ productos, totalStockBajo, actualizarMovimientos }) {
+    // cada vez que cambie actualizarMovimientos se ejecuta useEffect actualizando los movimientos
 
     // vamos a añadir un estado para guardar los movimientos que recibamos desde PHP.
     const [movimientos, setMovimientos] = useState([]);
@@ -11,7 +12,7 @@ function PanelResumen({ productos, totalStockBajo }) {
         try {
 
             const respuesta = await fetch(
-                "http://localhost/09.0_react_crud_gestion_almacen/backend/api/ultimos_movimientos.php"
+                "/backend/api/ultimos_movimientos.php"
             );
 
             const datos = await respuesta.json();
@@ -27,7 +28,7 @@ function PanelResumen({ productos, totalStockBajo }) {
 
     useEffect(() => {
         obtenerMovimientos();
-    }, []);
+    }, [actualizarMovimientos]);
 
     // Sumamos las unidades disponibles de todos los productos
     const totalUnidades = productos.reduce(

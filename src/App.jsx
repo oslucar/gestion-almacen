@@ -21,6 +21,9 @@ function App() {
     const [marcas, setMarcas] = useState([]);
     const [productoMovimiento, setProductoMovimiento] = useState(null);
 
+    // Creamos un Estado que actúa como señal para actualizar los movimientos
+    const[actualizarMovimientos, setActualizarMovimientos] = useState(0)
+
     // Obtener categorías y actualizar el estado
     function actualizarCategorias() {
 
@@ -39,7 +42,7 @@ function App() {
     function obtenerProductos() {
 
         // Realizamos la petición asíncrona al backend PHP
-        fetch("http://localhost/09.0_react_crud_gestion_almacen/backend/api/productos.php")
+        fetch("/backend/api/productos.php")
 
             .then(response => response.json()) // Convertimos la respuesta JSON a un objeto JavaScript
 
@@ -65,7 +68,7 @@ function App() {
             formulario.append("id", id); // append() añade el par "id" (nombre del campo)
             // y id (valor del campo)
 
-            fetch("http://localhost/09.0_react_crud_gestion_almacen/backend/api/eliminar_producto.php", {
+            fetch("/backend/api/eliminar_producto.php", {
                 method: "POST",
                 body: formulario
             })
@@ -134,7 +137,10 @@ function App() {
                 <p>Aplicación de gestión de productos</p>
             </header>
 
-            <PanelResumen productos={productos} totalStockBajo={totalStockBajo} />
+            <PanelResumen productos={productos}
+                          totalStockBajo={totalStockBajo}
+                          actualizarMovimientos={actualizarMovimientos}
+            />
 
             {/* Formularios */}
             <section> {/* section agrupa contenido relacionado */}
@@ -170,6 +176,7 @@ function App() {
                         productoMovimiento={productoMovimiento}
                         setProductoMovimiento={setProductoMovimiento}
                         obtenerProductos={obtenerProductos}
+                        setActualizarMovimientos={setActualizarMovimientos}
                     />
                 )}
 
